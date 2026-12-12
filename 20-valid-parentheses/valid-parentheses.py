@@ -1,14 +1,16 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        bracket_map = {")": "(", "}": "{", "]": "["}
-        stack = []
-
-        for c in s:
-            if c in bracket_map:
-                if stack and stack[-1]==bracket_map[c]:
-                    stack.pop()
-                else:
+        stack=[]
+        d={
+            ')':'(',
+            '}':'{',
+            ']':'['
+        }
+        for i in s:
+            if i in d:
+                if not stack or stack[-1]!=d[i]:
                     return False
+                stack.pop()
             else:
-                stack.append(c)
-        return True if not stack else False
+                 stack.append(i)
+        return len(stack)==0
