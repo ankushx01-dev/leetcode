@@ -3,8 +3,8 @@ class Solution:
         stack=[]
         d={
             ')':'(',
-            '}':'{',
-            ']':'['
+            ']':'[',
+            '}':'{'
         }
         for i in s:
             if i in d:
@@ -12,5 +12,5 @@ class Solution:
                     return False
                 stack.pop()
             else:
-                 stack.append(i)
+                stack.append(i)
         return len(stack)==0
